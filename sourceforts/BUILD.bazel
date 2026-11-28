@@ -1,15 +1,16 @@
 load("@rules_oci//oci:defs.bzl", "oci_image", "oci_load", "oci_push")
 load("@rules_pkg//:pkg.bzl", "pkg_tar")
+load("@rules_steam//steam:defs.bzl", "steam_tar")
 
 #
 # Source Dedicated Server Layer
 #
 
-pkg_tar(
+steam_tar(
     name = "srcds_layer",
-    srcs = ["@srcds_base_2013//:files"],
-    extension = "tgz",
+    compress = "gzip",
     package_dir = "/opt/game",
+    src = "@srcds_base_2013",
 )
 
 #

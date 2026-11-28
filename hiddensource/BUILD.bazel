@@ -1,27 +1,28 @@
 load("@rules_oci//oci:defs.bzl", "oci_image", "oci_load", "oci_push")
 load("@rules_pkg//:mappings.bzl", "pkg_files", "strip_prefix")
 load("@rules_pkg//:pkg.bzl", "pkg_tar")
+load("@rules_steam//steam:defs.bzl", "steam_tar")
 
 #
 # Source Dedicated Server Layer
 #
 
-pkg_tar(
+steam_tar(
     name = "srcds_layer",
-    srcs = ["@srcds_windows//:files"],
-    extension = "tgz",
+    compress = "gzip",
     package_dir = "/opt/game",
+    src = "@srcds_windows",
 )
 
 #
 # Source SDK Base 2006 Layer
 #
 
-pkg_tar(
+steam_tar(
     name = "sdk_layer",
-    srcs = ["@srcds_base_2006_windows//:files"],
-    extension = "tgz",
+    compress = "gzip",
     package_dir = "/opt/game",
+    src = "@srcds_base_2006_windows",
 )
 
 #
