@@ -1,15 +1,16 @@
 load("@rules_oci//oci:defs.bzl", "oci_image", "oci_load", "oci_push")
 load("@rules_pkg//:pkg.bzl", "pkg_tar")
+load("@rules_steam//steam:defs.bzl", "steam_tar")
 
 #
 # Left 4 Dead 2 Layer
 #
 
-pkg_tar(
+steam_tar(
     name = "left4dead2_layer",
-    srcs = ["@left4dead2//:files"],
-    extension = "tgz",
+    compress = "gzip",
     package_dir = "/opt/game",
+    src = "@left4dead2",
 )
 
 #

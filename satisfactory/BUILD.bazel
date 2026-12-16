@@ -1,15 +1,16 @@
 load("@rules_oci//oci:defs.bzl", "oci_image", "oci_load", "oci_push")
 load("@rules_pkg//:pkg.bzl", "pkg_tar")
+load("@rules_steam//steam:defs.bzl", "steam_tar")
 
 #
 # Satisfactory Layer
 #
 
-pkg_tar(
+steam_tar(
     name = "satisfactory_layer",
-    srcs = ["@satisfactory//:files"],
-    extension = "tgz",
+    compress = "gzip",
     package_dir = "/opt/game",
+    src = "@satisfactory",
 )
 
 #
