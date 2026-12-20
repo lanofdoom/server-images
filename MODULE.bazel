@@ -6,7 +6,7 @@ bazel_dep(name = "rules_oci", version = "2.2.7")
 bazel_dep(name = "rules_steam")
 git_override(
     module_name = "rules_steam",
-    commit = "ce23b7208d27523178de9fd0783ea929efbe72c1",
+    commit = "7d9d4ba3a4e03508b2262835b48708ce1a043a04",
     remote = "https://github.com/lanofdoom/rules_steam.git",
 )
 
@@ -14,25 +14,26 @@ git_override(
 # Steam Dependencies
 #
 
-steam = use_extension("@rules_steam//:steam.bzl", "steam")
+steam = use_extension("@rules_steam//steam:extensions.bzl", "steam")
 
 # Counter Strike: Source
 steam.app(
     name = "counter_strike_source",
-    app = "232330",
+    app = 232330,
+    os = "linux",
 )
 use_repo(steam, "counter_strike_source")
 
 # Hidden: Source
 steam.app(
     name = "srcds_base_2006_windows",
-    app = "215",
+    app = 215,
     os = "windows",
 )
 use_repo(steam, "srcds_base_2006_windows")
 steam.app(
     name = "srcds_windows",
-    app = "205",
+    app = 205,
     os = "windows",
 )
 use_repo(steam, "srcds_windows")
@@ -40,21 +41,24 @@ use_repo(steam, "srcds_windows")
 # Left 4 Dead 2
 steam.app(
     name = "left4dead2",
-    app = "222860",
+    app = 222860,
+    os = "linux",
 )
 use_repo(steam, "left4dead2")
 
 # Satisfactory
 steam.app(
     name = "satisfactory",
-    app = "1690800",
+    app = 1690800,
+    os = "linux",
 )
 use_repo(steam, "satisfactory")
 
 # SourceForts
 steam.app(
     name = "srcds_base_2013",
-    app = "244310",
+    app = 244310,
+    os = "linux",
 )
 use_repo(steam, "srcds_base_2013")
 
